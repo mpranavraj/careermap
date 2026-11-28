@@ -7,6 +7,8 @@ import { compareProfiles } from '../engine/compare.js';
 import { PERSONALITY_TYPES, TYPES_BY_CODE } from '../data/types.js';
 import { ARTICLES, ARTICLE_CATEGORIES } from '../data/articles.js';
 import { SPECIALIZED_TESTS, SPECIALIZED_BY_SLUG, evaluateSpecializedTest } from '../data/specializedTests.js';
+import { JR_QUESTIONS, evaluateJobReadiness } from '../engine/jobReadiness.js';
+import { CAREER_QUESTIONS, evaluateCareerMapping } from '../engine/careerMapping.js';
 import type { AuthRequest } from './auth.js';
 
 export const apiRouter = Router();
@@ -562,4 +564,89 @@ apiRouter.get('/specialized-history', (req: AuthRequest, res: Response) => {
         .prepare('SELECT id, slug, score, level, result_json, created_at FROM specialized_results ORDER BY created_at DESC LIMIT 10')
         .all();
   res.json({ history: rows });
+});
+
+// 15. Pillar 2: Job Readiness Scale (18-Trait STEN Assessment)
+apiRouter.get('/job-readiness/questions', (_req, res: Response) => {
+  res.json({
+    totalQuestions: JR_QUESTIONS.length,
+    scaleOptions: SCALE_OPTIONS,
+    questions: JR_QUESTIONS,
+  });
+});
+
+apiRouter.post('/job-readiness/submit', (req: AuthRequest, res: Response) => {
+  const { answers, meta } = req.body ?? {};
+  if (!answers || typeof answers !== 'object') {
+    res.status(400).json({ error: 'Answers object is required.' });
+    return;
+  }
+  const result = evaluateJobReadiness(answers, meta);
+  const id = nanoid(12);
+  const shareCode = nanoid(9).toLowerCase();
+  const now = new Date().toISOString();
+
+  db.prepare(
+    'INSERT INTO job_readiness_results (id, share_code, user_id, candidate_name, trait_fit_score, overall_band, result_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+  ).run(id, shareCode, req.user?.id ?? null, result.candidateName, result.traitFitScore, result.overallBand, JSON.stringify(result), now);
+
+  res.status(201).json({ shareCode, result });
+});
+
+apiRouter.get('/job-readiness/results/:shareCode', (req, res: Response) => {
+  const row = db
+    .prepare('SELECT share_code, result_json FROM job_readiness_results WHERE share_code = ?')
+    .get(req.params.shareCode) as { share_code: string; result_json: string } | undefined;
+  if (!row) {
+    res.status(404).json({ error: 'Job Readiness report not found.' });
+    return;
+  }
+  res.json({ shareCode: row.share_code, result: JSON.parse(row.result_json) });
+});
+
+// 16. Pillar 3: Career Mapping (HIGH5 20 Strengths + CliftonStrengths 34 Themes)
+apiRouter.get('/career-mapping/questions', (_req, res: Response) => {
+  res.json({
+    totalQuestions: CAREER_QUESTIONS.length,
+    scaleOptions: SCALE_OPTIONS,
+    questions: CAREER_QUESTIONS,
+  });
+});
+
+apiRouter.post('/career-mapping/submit', (req: AuthRequest, res: Response) => {
+  const { answers, candidateName } = req.body ?? {};
+  if (!answers || typeof answers !== 'object') {
+    res.status(400).json({ error: 'Answers object is required.' });
+    return;
+  }
+  const result = evaluateCareerMapping(answers, candidateName);
+  const id = nanoid(12);
+  const shareCode = nanoid(9).toLowerCase();
+  const now = new Date().toISOString();
+
+  db.prepare(
+    'INSERT INTO career_mapping_results (id, share_code, user_id, candidate_name, top_high5, top_clifton, result_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+  ).run(
+    id,
+    shareCode,
+    req.user?.id ?? null,
+    result.candidateName,
+    result.top5High5.map((s) => s.name).join(', '),
+    result.top5Clifton.map((c) => c.name).join(', '),
+    JSON.stringify(result),
+    now
+  );
+
+  res.status(201).json({ shareCode, result });
+});
+
+apiRouter.get('/career-mapping/results/:shareCode', (req, res: Response) => {
+  const row = db
+    .prepare('SELECT share_code, result_json FROM career_mapping_results WHERE share_code = ?')
+    .get(req.params.shareCode) as { share_code: string; result_json: string } | undefined;
+  if (!row) {
+    res.status(404).json({ error: 'Career Mapping report not found.' });
+    return;
+  }
+  res.json({ shareCode: row.share_code, result: JSON.parse(row.result_json) });
 });

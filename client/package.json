@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "jspdf": "^4.2.1",
     "lucide-react": "^0.475.0",
     "neris-personality-platform": "file:..",
     "react": "^19.0.0",

@@ -183,42 +183,63 @@ export function HomePage({ lastShareCode }: HomePageProps) {
         </div>
       </section>
 
-      {/* Platform Capabilities */}
+      {/* Platform Capabilities: 3 Core Pillars */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="rounded-xl border border-stone-200 bg-white p-7">
-            <div className="text-xs font-bold uppercase tracking-wider text-teal-700">01 · Psychometrics</div>
-            <h3 className="mt-2 text-lg font-bold text-stone-900">5-Axis Continuous Scoring</h3>
-            <p className="mt-2 text-sm leading-relaxed text-stone-600">
-              Every dimension is scored 0–100% around a 50% midpoint, with 15 Big Five sub-facets and 95% confidence bands.
-            </p>
-            <ul className="mt-4 space-y-2 text-xs text-stone-700">
-              <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-teal-700" /> Exact 60-item NERIS questionnaire</li>
-              <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-teal-700" /> 12 Influential Character Traits</li>
-            </ul>
-          </div>
+        <div className="mb-8">
+          <p className="text-xs font-bold uppercase tracking-widest text-teal-700">Complete Assessment Suite</p>
+          <h2 className="mt-1 text-2xl font-bold text-stone-900 sm:text-3xl">Three Pillars of Career Intelligence</h2>
+        </div>
 
-          <div className="rounded-xl border border-stone-200 bg-white p-7">
-            <div className="text-xs font-bold uppercase tracking-wider text-amber-700">02 · Specialized Suites</div>
-            <h3 className="mt-2 text-lg font-bold text-stone-900">15 Career & Pro Diagnostics</h3>
-            <p className="mt-2 text-sm leading-relaxed text-stone-600">
-              Diagnose job burnout, leadership style, stress patterns, coping mechanisms, and deep-work flow conditions.
-            </p>
-            <Link to="/suites" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-stone-900 hover:text-teal-700">
-              Open Career & Pro Suites <ArrowRight className="h-4 w-4" />
+        <div className="grid gap-6 lg:grid-cols-3">
+          <div className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-7">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-wider text-teal-700">01 · Know Yourself</div>
+              <h3 className="mt-2 text-lg font-bold text-stone-900">16Personalities (NERIS)</h3>
+              <p className="mt-2 text-sm leading-relaxed text-stone-600">
+                60-question assessment across 5 continuous dimensions, 15 Big Five sub-facets, 12 character traits, and downloadable PDF report.
+              </p>
+              <ul className="mt-4 space-y-2 text-xs text-stone-700">
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-teal-700" /> 5-Axis + OCEAN Mapping</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-teal-700" /> Downloadable PDF Report</li>
+              </ul>
+            </div>
+            <Link to="/test" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-stone-900 hover:text-teal-700">
+              Start Know Yourself Test <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="rounded-xl border border-stone-200 bg-white p-7">
-            <div className="text-xs font-bold uppercase tracking-wider text-sky-700">03 · Collaboration</div>
-            <h3 className="mt-2 text-lg font-bold text-stone-900">Compare & Team Dynamics</h3>
-            <p className="mt-2 text-sm leading-relaxed text-stone-600">
-              Compare any two profiles side-by-side or map your team’s collective Role balance and 5-axis radar.
-            </p>
-            <div className="mt-5 flex gap-4 text-sm font-semibold">
-              <Link to="/compare" className="text-stone-900 hover:text-teal-700">Compare →</Link>
-              <Link to="/teams" className="text-stone-900 hover:text-teal-700">Teams →</Link>
+          <div className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-7">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-wider text-amber-700">02 · Job Readiness</div>
+              <h3 className="mt-2 text-lg font-bold text-stone-900">18-Trait STEN Scale (JRS)</h3>
+              <p className="mt-2 text-sm leading-relaxed text-stone-600">
+                Campus-to-career readiness across Ability, Personality, Culture, and Skill—with TraitFit score, Conflict Portfolio, 6-month plan & PDF.
+              </p>
+              <ul className="mt-4 space-y-2 text-xs text-stone-700">
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-amber-600" /> 0–10 STEN & Cohort Percentiles</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-amber-600" /> Multi-Page Executive PDF</li>
+              </ul>
             </div>
+            <Link to="/job-readiness" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-stone-900 hover:text-teal-700">
+              Start Job Readiness Test <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-7">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-wider text-sky-700">03 · Career Mapping</div>
+              <h3 className="mt-2 text-lg font-bold text-stone-900">HIGH5 + CliftonStrengths®</h3>
+              <p className="mt-2 text-sm leading-relaxed text-stone-600">
+                Uncover your Top 5 HIGH5 Strengths (20 strengths) & CliftonStrengths (34 themes across 4 domains), matched to top career tracks & Certificate PDF.
+              </p>
+              <ul className="mt-4 space-y-2 text-xs text-stone-700">
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-sky-700" /> Top 5 Certificate + 34 Themes</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-sky-700" /> Downloadable Certificate PDF</li>
+              </ul>
+            </div>
+            <Link to="/career-mapping" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-stone-900 hover:text-teal-700">
+              Start Career Mapping <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>

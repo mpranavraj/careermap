@@ -12,8 +12,10 @@ import {
   Sparkles,
   Heart,
   ArrowUpRight,
+  FileDown,
 } from 'lucide-react';
 import { api } from '../lib/api';
+import { downloadKnowYourselfPdf } from '../lib/pdfReports';
 import type { AssessmentResponse } from '../types';
 import { ROLE_STYLES } from '../components/RoleTheme';
 import { TraitBar } from '../components/TraitBar';
@@ -126,6 +128,14 @@ export function ResultPage({ onForget }: ResultPageProps) {
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => downloadKnowYourselfPdf(data)}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-stone-800"
+            >
+              <FileDown className="h-3.5 w-3.5" />
+              Download PDF
+            </button>
             <button
               type="button"
               onClick={handleCopyLink}

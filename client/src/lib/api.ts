@@ -1,7 +1,9 @@
 import type {
   AssessmentResponse,
   Article,
+  CareerMappingResult,
   CommentItem,
+  JobReadinessResult,
   PersonalityTypeProfile,
   Question,
   ScaleOption,
@@ -173,6 +175,44 @@ export const api = {
     request<{
       history: { id: string; slug: string; score: number; level: string; result_json: string; created_at: string }[];
     }>('/api/specialized-history'),
+
+  // Pillar 2: Job Readiness Scale
+  getJobReadinessQuestions: () =>
+    request<{
+      totalQuestions: number;
+      scaleOptions: ScaleOption[];
+      questions: { id: number; traitKey: string; text: string; pole: 1 | -1 }[];
+    }>('/api/job-readiness/questions'),
+
+  submitJobReadiness: (answers: Record<number, number>, meta: Record<string, string>) =>
+    request<{ shareCode: string; result: JobReadinessResult }>('/api/job-readiness/submit', {
+      method: 'POST',
+      body: JSON.stringify({ answers, meta }),
+    }),
+
+  getJobReadinessResult: (shareCode: string) =>
+    request<{ shareCode: string; result: JobReadinessResult }>(
+      `/api/job-readiness/results/${encodeURIComponent(shareCode)}`
+    ),
+
+  // Pillar 3: Career Mapping (HIGH5 + CliftonStrengths)
+  getCareerMappingQuestions: () =>
+    request<{
+      totalQuestions: number;
+      scaleOptions: ScaleOption[];
+      questions: { id: number; high5Key: string; text: string }[];
+    }>('/api/career-mapping/questions'),
+
+  submitCareerMapping: (answers: Record<number, number>, candidateName: string) =>
+    request<{ shareCode: string; result: CareerMappingResult }>('/api/career-mapping/submit', {
+      method: 'POST',
+      body: JSON.stringify({ answers, candidateName }),
+    }),
+
+  getCareerMappingResult: (shareCode: string) =>
+    request<{ shareCode: string; result: CareerMappingResult }>(
+      `/api/career-mapping/results/${encodeURIComponent(shareCode)}`
+    ),
 
   me: () => request<{ user: User | null }>('/api/auth/me'),
   login: (email: string, password: string) =>

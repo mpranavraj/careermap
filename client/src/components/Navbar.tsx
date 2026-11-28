@@ -13,12 +13,13 @@ export function Navbar({ user, lastShareCode }: NavbarProps) {
   const [open, setOpen] = useState(false);
 
   const navLinks = [
-    { to: '/test', label: 'Personality Test' },
+    { to: '/test', label: 'Know Yourself' },
+    { to: '/job-readiness', label: 'Job Readiness' },
+    { to: '/career-mapping', label: 'Career Mapping' },
     { to: '/types', label: '16 Types' },
-    { to: '/suites', label: 'Career & Pro Suites' },
+    { to: '/suites', label: 'Suites' },
     { to: '/compare', label: 'Compare' },
     { to: '/teams', label: 'Teams' },
-    { to: '/articles', label: 'Framework' },
   ];
 
   const isActive = (path: string) => location.pathname.startsWith(path);

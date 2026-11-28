@@ -93,6 +93,28 @@ db.exec(`
     result_json TEXT NOT NULL,
     created_at TEXT NOT NULL
   );
+
+  CREATE TABLE IF NOT EXISTS job_readiness_results (
+    id TEXT PRIMARY KEY,
+    share_code TEXT UNIQUE NOT NULL,
+    user_id TEXT,
+    candidate_name TEXT NOT NULL,
+    trait_fit_score REAL NOT NULL,
+    overall_band TEXT NOT NULL,
+    result_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS career_mapping_results (
+    id TEXT PRIMARY KEY,
+    share_code TEXT UNIQUE NOT NULL,
+    user_id TEXT,
+    candidate_name TEXT NOT NULL,
+    top_high5 TEXT NOT NULL,
+    top_clifton TEXT NOT NULL,
+    result_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+  );
 `);
 
 export function hashPassword(password: string): string {

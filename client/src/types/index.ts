@@ -150,6 +150,79 @@ export interface SpecializedEvaluation {
   actions: string[];
 }
 
+export type JrCategory = 'Ability' | 'Personality' | 'Culture' | 'Skill';
+export type JrBand = 'Low' | 'Moderate' | 'High';
+
+export interface JrTraitScore {
+  key: string;
+  name: string;
+  category: JrCategory;
+  description: string;
+  sten: number;
+  percentile: number;
+  band: JrBand;
+  analysis: string;
+  behaviours: string[];
+  planType: 'PRIORITY' | 'STRENGTHEN' | 'SUSTAIN AND APPLY';
+  actions: string[];
+}
+
+export interface JobReadinessResult {
+  reportId: string;
+  candidateName: string;
+  institution: string;
+  cohort: {
+    age: string;
+    gender: string;
+    occupation: string;
+    education: string;
+    country: string;
+  };
+  assessedAt: string;
+  durationMinutes: number;
+  responseIntegrity: 'Genuine' | 'Cautionary';
+  traitFitScore: number;
+  overallPercentile: number;
+  overallBand: 'Limited Readiness' | 'Moderate Readiness' | 'High Readiness';
+  bandCounts: { high: number; moderate: number; low: number };
+  categoryAverages: {
+    category: JrCategory;
+    traitCount: number;
+    average: number;
+    band: JrBand;
+    highestTrait: { name: string; sten: number };
+    lowestTrait: { name: string; sten: number };
+  }[];
+  signatureStrengths: JrTraitScore[];
+  priorityAreas: JrTraitScore[];
+  traits: JrTraitScore[];
+  conflictPortfolio: Record<string, number>;
+  sixMonthPlan: {
+    phase1: { trait: string; action: string }[];
+    phase2: { trait: string; action: string }[];
+    phase3: { trait: string; action: string }[];
+  };
+}
+
+export type High5Domain = 'Doing' | 'Feeling' | 'Motivating' | 'Thinking';
+export type CliftonDomain = 'Executing' | 'Influencing' | 'Relationship Building' | 'Strategic Thinking';
+
+export interface CareerMappingResult {
+  certificateId: string;
+  candidateName: string;
+  assessedAt: string;
+  top5High5: { rank: number; key: string; name: string; domain: High5Domain; score: number; description: string }[];
+  all20High5: { rank: number; key: string; name: string; domain: High5Domain; score: number; description: string }[];
+  high5DomainProfile: Record<High5Domain, number>;
+  archetypeStyle: 'Specialist' | 'Balanced Generalist';
+  top5Clifton: { rank: number; name: string; domain: CliftonDomain; score: number; description: string }[];
+  all34Clifton: { rank: number; name: string; domain: CliftonDomain; score: number; description: string }[];
+  cliftonDomainProfile: Record<CliftonDomain, number>;
+  recommendedCareers: { title: string; fitScore: number; why: string }[];
+  idealEnvironment: string[];
+  blindSpots: string[];
+}
+
 export interface AssessmentResponse {
   shareCode: string;
   gender: string;

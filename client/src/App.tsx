@@ -15,6 +15,8 @@ import { ArticlesPage } from './pages/ArticlesPage';
 import { AuthPage } from './pages/AuthPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { SuitesPage } from './pages/SuitesPage';
+import { JobReadinessPage } from './pages/JobReadinessPage';
+import { CareerMappingPage } from './pages/CareerMappingPage';
 
 export function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -49,6 +51,10 @@ export function App() {
             <Route path="/types/:code" element={<TypeProfilePage />} />
             <Route path="/suites" element={<SuitesPage />} />
             <Route path="/suites/:slug" element={<SuitesPage />} />
+            <Route path="/job-readiness" element={<JobReadinessPage />} />
+            <Route path="/job-readiness/:shareCode" element={<JobReadinessPage />} />
+            <Route path="/career-mapping" element={<CareerMappingPage />} />
+            <Route path="/career-mapping/:shareCode" element={<CareerMappingPage />} />
             <Route path="/compare" element={<ComparePage />} />
             <Route path="/teams" element={<TeamsPage />} />
             <Route path="/articles" element={<ArticlesPage />} />
