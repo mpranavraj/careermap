@@ -13,11 +13,11 @@ export function JobReadinessPage() {
   const [scaleOptions, setScaleOptions] = useState<ScaleOption[]>([]);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [step, setStep] = useState(1);
-  const [candidateName, setCandidateName] = useState('Riya Patil');
-  const [institution, setInstitution] = useState('Final-Year MBA · Sample Institute of Management');
-  const [occupation, setOccupation] = useState('Finance & Accounts');
-  const [education, setEducation] = useState('Graduation/Diploma');
-  const [country, setCountry] = useState('India');
+  const [candidateName, setCandidateName] = useState('');
+  const [institution, setInstitution] = useState('');
+  const [occupation, setOccupation] = useState('');
+  const [education, setEducation] = useState('');
+  const [country, setCountry] = useState('');
   const [result, setResult] = useState<JobReadinessResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -408,30 +408,34 @@ export function JobReadinessPage() {
         {step === 1 && (
           <div className="mt-6 grid gap-3 border-t border-stone-200 pt-5 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-semibold text-stone-600">Candidate Name</label>
+              <label className="text-xs font-semibold text-stone-600">Candidate Full Name *</label>
               <input
                 type="text"
+                required
+                placeholder="Enter your full name"
                 value={candidateName}
                 onChange={(e) => setCandidateName(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs text-stone-900"
+                className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs text-stone-900 placeholder-stone-400"
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-stone-600">Institution / Cohort</label>
+              <label className="text-xs font-semibold text-stone-600">Institution / Organization</label>
               <input
                 type="text"
+                placeholder="University or current organization"
                 value={institution}
                 onChange={(e) => setInstitution(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs text-stone-900"
+                className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs text-stone-900 placeholder-stone-400"
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-stone-600">Target Function / Occupation</label>
+              <label className="text-xs font-semibold text-stone-600">Target Function / Role</label>
               <input
                 type="text"
+                placeholder="e.g. Product, Finance, Engineering"
                 value={occupation}
                 onChange={(e) => setOccupation(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs text-stone-900"
+                className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs text-stone-900 placeholder-stone-400"
               />
             </div>
             <div>
@@ -439,15 +443,17 @@ export function JobReadinessPage() {
               <div className="mt-1 flex gap-2">
                 <input
                   type="text"
+                  placeholder="Degree / Diploma"
                   value={education}
                   onChange={(e) => setEducation(e.target.value)}
-                  className="w-1/2 rounded-lg border border-stone-300 px-3 py-2 text-xs text-stone-900"
+                  className="w-1/2 rounded-lg border border-stone-300 px-3 py-2 text-xs text-stone-900 placeholder-stone-400"
                 />
                 <input
                   type="text"
+                  placeholder="Country"
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
-                  className="w-1/2 rounded-lg border border-stone-300 px-3 py-2 text-xs text-stone-900"
+                  className="w-1/2 rounded-lg border border-stone-300 px-3 py-2 text-xs text-stone-900 placeholder-stone-400"
                 />
               </div>
             </div>

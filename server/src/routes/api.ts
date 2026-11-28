@@ -631,8 +631,8 @@ apiRouter.post('/career-mapping/submit', (req: AuthRequest, res: Response) => {
     shareCode,
     req.user?.id ?? null,
     result.candidateName,
-    result.top5High5.map((s) => s.name).join(', '),
-    result.top5Clifton.map((c) => c.name).join(', '),
+    result.top5Drivers.map((s) => s.name).join(', '),
+    result.top10Competencies.slice(0, 5).map((c) => c.name).join(', '),
     JSON.stringify(result),
     now
   );

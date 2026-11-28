@@ -204,22 +204,31 @@ export interface JobReadinessResult {
   };
 }
 
-export type High5Domain = 'Doing' | 'Feeling' | 'Motivating' | 'Thinking';
-export type CliftonDomain = 'Executing' | 'Influencing' | 'Relationship Building' | 'Strategic Thinking';
+export type TalentQuadrant = 'Execution' | 'Connection' | 'Influence' | 'Cognition';
+export type RoleDomain = 'Delivery' | 'Influence & Drive' | 'Collaboration' | 'Strategy & Analysis';
 
 export interface CareerMappingResult {
   certificateId: string;
   candidateName: string;
   assessedAt: string;
-  top5High5: { rank: number; key: string; name: string; domain: High5Domain; score: number; description: string }[];
-  all20High5: { rank: number; key: string; name: string; domain: High5Domain; score: number; description: string }[];
-  high5DomainProfile: Record<High5Domain, number>;
-  archetypeStyle: 'Specialist' | 'Balanced Generalist';
-  top5Clifton: { rank: number; name: string; domain: CliftonDomain; score: number; description: string }[];
-  all34Clifton: { rank: number; name: string; domain: CliftonDomain; score: number; description: string }[];
-  cliftonDomainProfile: Record<CliftonDomain, number>;
-  recommendedCareers: { title: string; fitScore: number; why: string }[];
+  consistencyScore: number;
+  top5Drivers: { rank: number; key: string; name: string; quadrant: TalentQuadrant; score: number; description: string }[];
+  all20Drivers: { rank: number; key: string; name: string; quadrant: TalentQuadrant; score: number; description: string }[];
+  quadrantProfile: Record<TalentQuadrant, number>;
+  archetypeStyle: 'Domain Specialist' | 'Multi-Domain Integrator';
+  top10Competencies: { rank: number; name: string; domain: RoleDomain; score: number; description: string }[];
+  all34Competencies: { rank: number; name: string; domain: RoleDomain; score: number; description: string }[];
+  roleDomainProfile: Record<RoleDomain, number>;
+  recommendedCareers: {
+    title: string;
+    family: string;
+    fitScore: number;
+    why: string;
+    dayToDay: string;
+    interviewPitch: string;
+  }[];
   idealEnvironment: string[];
+  teamPairing: string[];
   blindSpots: string[];
 }
 

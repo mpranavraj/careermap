@@ -194,13 +194,13 @@ export function HomePage({ lastShareCode }: HomePageProps) {
           <div className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-7">
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-teal-700">01 · Know Yourself</div>
-              <h3 className="mt-2 text-lg font-bold text-stone-900">16Personalities (NERIS)</h3>
+              <h3 className="mt-2 text-lg font-bold text-stone-900">Personality & Cognitive Profile</h3>
               <p className="mt-2 text-sm leading-relaxed text-stone-600">
-                60-question assessment across 5 continuous dimensions, 15 Big Five sub-facets, 12 character traits, and downloadable PDF report.
+                60-question assessment across 5 continuous dimensions, 15 Big Five sub-facets, 12 character traits, and downloadable PDF dossier.
               </p>
               <ul className="mt-4 space-y-2 text-xs text-stone-700">
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-teal-700" /> 5-Axis + OCEAN Mapping</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-teal-700" /> Downloadable PDF Report</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-teal-700" /> 6-Page Executive PDF Report</li>
               </ul>
             </div>
             <Link to="/test" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-stone-900 hover:text-teal-700">
@@ -211,13 +211,13 @@ export function HomePage({ lastShareCode }: HomePageProps) {
           <div className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-7">
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-amber-700">02 · Job Readiness</div>
-              <h3 className="mt-2 text-lg font-bold text-stone-900">18-Trait STEN Scale (JRS)</h3>
+              <h3 className="mt-2 text-lg font-bold text-stone-900">18-Trait Readiness Dossier</h3>
               <p className="mt-2 text-sm leading-relaxed text-stone-600">
-                Campus-to-career readiness across Ability, Personality, Culture, and Skill—with TraitFit score, Conflict Portfolio, 6-month plan & PDF.
+                Employer-ready psychometric resume across Ability, Personality, Culture, and Skill—with STEN scores, Conflict Portfolio & 6-month plan.
               </p>
               <ul className="mt-4 space-y-2 text-xs text-stone-700">
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-amber-600" /> 0–10 STEN & Cohort Percentiles</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-amber-600" /> Multi-Page Executive PDF</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-amber-600" /> 10-Page Employer-Ready PDF</li>
               </ul>
             </div>
             <Link to="/job-readiness" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-stone-900 hover:text-teal-700">
@@ -228,13 +228,13 @@ export function HomePage({ lastShareCode }: HomePageProps) {
           <div className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-7">
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-sky-700">03 · Career Mapping</div>
-              <h3 className="mt-2 text-lg font-bold text-stone-900">HIGH5 + CliftonStrengths®</h3>
+              <h3 className="mt-2 text-lg font-bold text-stone-900">Strengths DNA & Role Mapping</h3>
               <p className="mt-2 text-sm leading-relaxed text-stone-600">
-                Uncover your Top 5 HIGH5 Strengths (20 strengths) & CliftonStrengths (34 themes across 4 domains), matched to top career tracks & Certificate PDF.
+                Uncover your Top 5 Talent Drivers (20 drivers) & 34 Role Competencies across 4 work domains, matched to top career tracks & Certificate PDF.
               </p>
               <ul className="mt-4 space-y-2 text-xs text-stone-700">
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-sky-700" /> Top 5 Certificate + 34 Themes</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-sky-700" /> Downloadable Certificate PDF</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-sky-700" /> 6-Page Certificate & Career Map PDF</li>
               </ul>
             </div>
             <Link to="/career-mapping" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-stone-900 hover:text-teal-700">
