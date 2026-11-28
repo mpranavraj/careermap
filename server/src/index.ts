@@ -22,12 +22,12 @@ app.use(attachUser);
 app.use('/api/auth', authRouter);
 app.use('/api', apiRouter);
 
-// Serve production frontend build when available
-const clientDist = path.resolve(process.cwd(), '../client/dist');
-if (fs.existsSync(clientDist)) {
-  app.use(express.static(clientDist));
+// Serve production frontend build from main project/dist
+const projectDist = path.resolve(process.cwd(), '../project/dist');
+if (fs.existsSync(projectDist)) {
+  app.use(express.static(projectDist));
   app.get('*', (_req, res) => {
-    res.sendFile(path.join(clientDist, 'index.html'));
+    res.sendFile(path.join(projectDist, 'index.html'));
   });
 }
 
